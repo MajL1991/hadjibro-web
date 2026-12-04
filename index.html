@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="application-name" content="HadjiBro">
+  <meta name="description" content="Каталог, корзина и чеки для выездных продаж.">
+  <meta name="theme-color" content="#0b0d0c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>HadjiBro</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="app-header">
+      <div>
+        <div class="brand">HadjiBro</div>
+        <h1 class="app-title" id="title">Каталог</h1>
+      </div>
+      <button class="button" id="header-action" hidden></button>
+    </header>
+    <main id="view" class="view" aria-labelledby="title">
+      <section id="catalog">
+        <label class="search" id="search-box" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"></circle><path d="m15 15 4 4"></path></svg>
+          <input id="search" type="search" placeholder="Поиск товара" aria-label="Поиск товара" autocomplete="off">
+        </label>
+        <div class="stack" id="products"></div>
+      </section>
+      <section id="cart" hidden>
+        <label class="search" id="cart-search-box" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"></circle><path d="m15 15 4 4"></path></svg>
+          <input id="cart-search" type="search" placeholder="Поиск по товарам" aria-label="Поиск в корзине" autocomplete="off">
+        </label>
+        <div id="cart-content" class="stack"></div>
+      </section>
+      <section id="editor" hidden>
+        <label class="search" id="editor-search-box" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"></circle><path d="m15 15 4 4"></path></svg>
+          <input id="editor-search" type="search" placeholder="Поиск товара" aria-label="Поиск в редакторе" autocomplete="off">
+        </label>
+        <details class="card backup-panel" id="backup-panel" hidden>
+          <summary>Резервная копия</summary>
+          <div class="stack backup-options">
+            <p class="muted">Каталог, корзина и чеки одним файлом.</p>
+            <button class="button primary" type="button" data-action="export-backup">Скачать копию</button>
+            <button class="button" type="button" data-action="import-backup">Восстановить из файла</button>
+          </div>
+        </details>
+        <div id="editor-content" class="stack"></div>
+      </section>
+      <section id="receipts" hidden>
+        <label class="search" id="receipt-search-box" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"></circle><path d="m15 15 4 4"></path></svg>
+          <input id="receipt-search" type="search" placeholder="Клиент, товар или сумма" aria-label="Поиск чеков" autocomplete="off">
+        </label>
+        <div id="receipts-content" class="stack"></div>
+      </section>
+    </main>
+    <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+    <nav class="dock" aria-label="Разделы HadjiBro">
+      <button class="tab is-active" type="button" data-tab="catalog" aria-current="page">
+        <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4.5L21 7v10l-9 4.5L3 17zM3 7l9 4.5L21 7M12 11.5v10"></path></svg>
+        Каталог
+      </button>
+      <button class="tab" type="button" data-tab="cart">
+        <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-2 11H5zM7.5 9 10 4h4l2.5 5"></path></svg>
+        Корзина
+      </button>
+      <button class="tab" type="button" data-tab="editor">
+        <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 11.5-11.5 4 4L8 20l-4.5.5zm9.5-9.5 4 4"></path></svg>
+        Редактор
+      </button>
+      <button class="tab" type="button" data-tab="receipts">
+        <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M8.5 8h7M8.5 12h7M8.5 16h4"></path></svg>
+        Чеки
+      </button>
+    </nav>
+    <input id="backup-file" type="file" accept=".json,application/json" aria-label="Файл резервной копии" hidden>
+  </div>
+</body>
+</html>
